@@ -4,7 +4,7 @@ import { useAppContext } from '../context/AppContext'
 import { useLocation } from 'react-router-dom'
 import toast from 'react-hot-toast'
 
-const InputField = ({ type, placeholder, name, handleChange, address, disabled = false }) => (
+const InputField = ({ type, placeholder, name, handleChange, address, disabled = false, maxLength, minLength, pattern, title }) => (
     <input 
         className={`w-full px-4 py-3 bg-gray-50/50 border rounded-xl outline-none text-sm text-gray-700 transition-all duration-300 ${
             disabled ? 'bg-gray-100 cursor-not-allowed text-gray-400 border-gray-200' : 'border-gray-200 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20'
@@ -15,6 +15,10 @@ const InputField = ({ type, placeholder, name, handleChange, address, disabled =
         name={name}
         value={address[name]}
         disabled={disabled}
+        maxLength={maxLength}
+        minLength={minLength}
+        pattern={pattern}
+        title={title}
         required
     />
 )
@@ -158,7 +162,7 @@ const AddAddress = () => {
                     <div className='grid grid-cols-2 gap-5'>
                         <div>
                             <label className='block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 ml-1'>Zip Code</label>
-                            <InputField handleChange={handleChange} address={address} name='zipcode' type="number" placeholder="380001" />
+                            <InputField handleChange={handleChange} address={address} name='zipcode' type="text" placeholder="380001" maxLength={6} minLength={6} pattern="\d{6}" title="Zip code must be exactly 6 digits" />
                         </div>
                         <div>
                             <label className='block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 ml-1'>Country</label>
@@ -168,7 +172,7 @@ const AddAddress = () => {
 
                     <div>
                         <label className='block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 ml-1'>Phone Number</label>
-                        <InputField handleChange={handleChange} address={address} name='phone' type="text" placeholder="+91 9876543210" />
+                        <InputField handleChange={handleChange} address={address} name='phone' type="text" placeholder="9876543210" maxLength={10} minLength={10} pattern="\d{10}" title="Phone number must be exactly 10 digits" />
                     </div>
 
                     <div>

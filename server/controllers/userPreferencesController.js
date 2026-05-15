@@ -107,7 +107,7 @@ export const changeEmail = async (req, res) => {
         user.email = newEmail;
         await user.save();
 
-        return res.status(200).json({ success: true, message: 'Email changed successfully', user: { _id: user._id, email: user.email, name: user.name } });
+        return res.status(200).json({ success: true, message: 'Email changed successfully', user: { _id: user._id, email: user.email, name: user.name, phone: user.phone } });
     } catch (error) {
         return res.status(500).json({ success: false, message: 'Failed to change email' });
     }
@@ -127,7 +127,7 @@ export const changePhone = async (req, res) => {
         user.phone = newPhone;
         await user.save();
 
-        return res.status(200).json({ success: true, message: 'Phone changed successfully', user: { _id: user._id, phone: user.phone, name: user.name } });
+        return res.status(200).json({ success: true, message: 'Phone changed successfully', user: { _id: user._id, email: user.email, phone: user.phone, name: user.name } });
     } catch (error) {
         return res.status(500).json({ success: false, message: 'Failed to change phone' });
     }

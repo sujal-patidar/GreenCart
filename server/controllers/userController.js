@@ -62,7 +62,7 @@ export const register = async (req, res) => {
             maxAge: 7 * 24 * 60 * 60 * 1000,
         });
 
-        return res.status(201).json({ success: true, user: { _id: user._id, email: user.email, name: user.name } });
+        return res.status(201).json({ success: true, user: { _id: user._id, email: user.email, name: user.name, phone: user.phone } });
     } catch (error) {
         return res.status(500).json({ success: false, message: 'Internal Server Error' });
     }
@@ -96,7 +96,7 @@ export const login = async (req, res) => {
             maxAge: 7 * 24 * 60 * 60 * 1000,
         });
 
-        return res.status(200).json({ success: true, user: { _id: user._id, email: user.email, name: user.name } });
+        return res.status(200).json({ success: true, user: { _id: user._id, email: user.email, name: user.name, phone: user.phone } });
     } catch (error) {
         return res.status(500).json({ success: false, message: 'Login failed. Please try again.' });
     }

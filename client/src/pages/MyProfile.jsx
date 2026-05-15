@@ -478,6 +478,10 @@ const MyProfile = () => {
                                                 value={phoneForm.newPhone}
                                                 onChange={(e) => setPhoneForm({ ...phoneForm, newPhone: e.target.value })}
                                                 className='w-full px-4 py-3.5 bg-gray-50/50 border border-gray-200 rounded-xl outline-none text-sm text-gray-700 transition-all duration-300 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20'
+                                                maxLength={10}
+                                                minLength={10}
+                                                pattern="\d{10}"
+                                                title="Phone number must be exactly 10 digits"
                                                 required
                                             />
                                             <div className='relative group'>
