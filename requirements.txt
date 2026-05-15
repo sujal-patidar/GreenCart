@@ -1,0 +1,39 @@
+# GreenCart Project Requirements
+# This file lists the core dependencies and system requirements for the project.
+
+## System Requirements
+- Node.js (v18 or higher)
+- npm or yarn
+- MongoDB (Database)
+- Cloudinary Account (Image Storage)
+- Razorpay / Cashfree Account (Payment Gateways)
+
+## Backend Dependencies (Server)
+express          # Web framework
+mongoose         # MongoDB object modeling
+jsonwebtoken     # Authentication (JWT)
+bcryptjs         # Password hashing
+multer           # File upload handling
+cloudinary       # Image storage integration
+cors             # Cross-Origin Resource Sharing
+dotenv           # Environment variable management
+cookie-parser    # Cookie handling
+nodemailer       # Email services
+cashfree-pg      # Cashfree payment gateway (Recently Integrated)
+razorpay         # Razorpay payment gateway
+stripe           # Stripe payment gateway
+pdfkit           # PDF generation for invoices
+canvas           # Image/SVG manipulation
+sharp            # High-performance image processing
+mjml             # Responsive email templates
+helmet           # Security headers
+express-rate-limit # API rate limiting
+
+## Frontend Dependencies (Client)
+react            # UI library (v19)
+react-dom        # React DOM rendering
+react-router-dom # Client-side routing
+axios            # HTTP client for API requests
+react-hot-toast  # Modern notification system
+tailwindcss      # Utility-first CSS framework (v4)
+vite             # Fast build tool and dev server
